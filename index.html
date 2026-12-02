@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced ID Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>⚡ ID Forge</h2>
+    <span>ADVANCED ID GENERATOR</span>
+</header>
+
+<main>
+    <section class="hero">
+        <h1>Advanced <span>ID Generator</span></h1>
+        <p>Create unique IDs and professional digital ID cards.</p>
+    </section>
+
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('random')">
+            Random ID
+        </button>
+        <button class="tab" onclick="showTab('card')">
+            Digital ID Card
+        </button>
+    </div>
+
+    <!-- RANDOM ID GENERATOR -->
+    <section id="random" class="panel">
+        <h2>Generate Unique ID</h2>
+
+        <label>Prefix</label>
+        <input type="text" id="prefix" value="USER">
+
+        <label>ID Length</label>
+        <select id="length">
+            <option value="5">5 Characters</option>
+            <option value="6" selected>6 Characters</option>
+            <option value="8">8 Characters</option>
+            <option value="10">10 Characters</option>
+        </select>
+
+        <label class="check">
+            <input type="checkbox" id="year" checked>
+            Include Year
+        </label>
+
+        <button class="primary" onclick="generateID()">
+            Generate ID
+        </button>
+
+        <div class="result">
+            <h3 id="generatedID">USER-2026-ABC123</h3>
+            <button class="secondary" onclick="copyID()">
+                Copy ID
+            </button>
+        </div>
+
+        <h3>Recent IDs</h3>
+        <ul id="history"></ul>
+    </section>
+
+    <!-- DIGITAL ID CARD GENERATOR -->
+    <section id="card" class="panel hidden">
+        <h2>Create Digital ID Card</h2>
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label>Designation</label>
+        <input type="text" id="role" placeholder="Enter your role">
+
+        <label>College / Organization</label>
+        <input type="text" id="college" placeholder="Enter college name">
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter email">
+
+        <label>Unique ID</label>
+        <input type="text" id="cardID" placeholder="Generate or enter ID">
+
+        <label>Profile Photo</label>
+        <input type="file" id="photo" accept="image/*">
+
+        <button class="primary" onclick="updateCard()">
+            Create ID Card
+        </button>
+
+        <div id="idCard" class="id-card">
+            <div class="card-header">
+                <h3>ID FORGE</h3>
+                <span>IDENTITY CARD</span>
+            </div>
+
+            <img id="previewPhoto"
+                 src="https://placehold.co/100x100/26334b/72e5dc?text=PHOTO"
+                 alt="Profile Photo">
+
+            <h2 id="previewName">Your Name</h2>
+            <p id="previewRole">Your Designation</p>
+
+            <div class="details">
+                <p><b>ID:</b> <span id="previewID">ID-000000</span></p>
+                <p><b>College:</b> <span id="previewCollege">Your College</span></p>
+                <p><b>Email:</b> <span id="previewEmail">Your Email</span></p>
+            </div>
+
+            <div class="card-footer">
+                PERSONAL DIGITAL ID CARD
+            </div>
+        </div>
+
+        <button class="primary" onclick="downloadCard()">
+            Download ID Card
+        </button>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
